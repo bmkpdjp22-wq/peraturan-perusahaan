@@ -461,8 +461,7 @@
   </main>
 
   <script>
-    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (BERAKHIRAN /exec)
-    const APPS_SCRIPT_URL = 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_ANDA_DI_SINI';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzIAhfz4e7ubF8o_i_AO8eX6TrttRow3uC2WZf43aDJcI9t-jKex6iCVekRwRUH9tD6A/exec';
 
     let db = {
       STANDAR_KERJA: [],
@@ -478,13 +477,6 @@
     async function loadGoogleSheetDatabase() {
       const errorBox = document.getElementById('errorBox');
       errorBox.style.display = 'none';
-
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('TEMPEL_URL')) {
-        errorBox.innerHTML = '<strong>Konfigurasi Belum Lengkap:</strong> Silakan tempelkan URL Web App Google Apps Script Anda pada variabel <code>APPS_SCRIPT_URL</code> di dalam file <code>index.html</code>.';
-        errorBox.style.display = 'block';
-        document.getElementById('contentArea').innerHTML = '<div class="status-banner">Menunggu konfigurasi URL Web App Google Apps Script.</div>';
-        return;
-      }
 
       try {
         const separator = APPS_SCRIPT_URL.includes('?') ? '&' : '?';
